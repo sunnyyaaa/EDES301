@@ -4,7 +4,7 @@ signal_filter.py
 --------------------------------------------------------------------------
 Project : NeuroSwitch - EEG Light Switch (EDES301 Project 01)
 Author  : Sunny Yu
-Date    : 2026-11-16
+Date    : 2026-11-16 (updated 2026-12-01 for scipy 1.1 on PocketBeagle)
 
 Description:
     SignalFilter class for single-channel EEG on the PocketBeagle.
@@ -38,8 +38,11 @@ class SignalFilter:
 
         
         # Filters - 1. A notch filter to remove electrical interference (60Hz noise) and A bandpass filter (8-12Hz)
-        self.b_notch, self.a_notch = iirnotch(self.notch_freq, self.notch_q, fs = self.sampling_rate)
-        self.b_band, self.a_band = butter(self.order, [self.low, self.high], btype='band', fs = self.sampling_rate)
+        # NOTE: scipy 1.1 (PocketBeagle image) has no fs= argument, so
+        # frequencies are normalized to the Nyquist frequency (fs / 2).
+        nyq = self.sampling_rate / 2.0
+        self.b_notch, self.a_notch = iirnotch(self.notch_freq / nyq, self.notch_q)
+        self.b_band, self.a_band = butter(self.order, [self.low / nyq, self.high / nyq], btype='band')
         # only have 1 channel
         self.zi_notch = None
         self.zi_band = None

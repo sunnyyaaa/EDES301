@@ -1,0 +1,24 @@
+# --------------------------------------------------------------------------
+# neuroswitch.service - starts NeuroSwitch (main.py) on boot
+# Project : NeuroSwitch - EEG Light Switch (EDES301 Project 01)
+# Author  : Sunny Yu
+# Install :
+#   sudo cp neuroswitch.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable neuroswitch.service
+# --------------------------------------------------------------------------
+[Unit]
+Description=NeuroSwitch EEG light switch
+After=multi-user.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/cloud9/EDES301/project_01
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/bin/python3 -u /var/lib/cloud9/EDES301/project_01/main.py
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

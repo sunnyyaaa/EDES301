@@ -2,7 +2,7 @@
 
 EDES301 Project 01, Sunny Yu (Rice University, Fall 2026)
 
-**Hackster page:** [ADD LINK]
+**Hackster page:** https://www.hackster.io/sy88/neuroswitch-a-hands-free-eeg-light-switch-d4b943#overview
 **Demo video:** [ADD LINK]
 
 ## What is this?

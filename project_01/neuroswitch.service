@@ -1,0 +1,26 @@
+# --------------------------------------------------------------------------
+# neuroswitch.service - starts NeuroSwitch (eog_switch.py) on boot
+# Project : NeuroSwitch - EEG Light Switch (EDES301 Project 01)
+# Author  : Sunny Yu
+# Install :
+#   sudo cp neuroswitch.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable neuroswitch.service
+# Note    : run "python3 eog_switch.py --recal" once first so that
+#           eog_config.json exists.
+# --------------------------------------------------------------------------
+[Unit]
+Description=NeuroSwitch EOG double-blink light switch
+After=multi-user.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/cloud9/EDES301/project_01
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/bin/python3 -u /var/lib/cloud9/EDES301/project_01/eog_switch.py --quiet
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

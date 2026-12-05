@@ -12,8 +12,6 @@ A light switch controlled by biosignals, running on a PocketBeagle in Python.
 
 The original idea was to use EEG alpha waves (close your eyes and the light turns off). When I tested it, the eyes-closed/eyes-open alpha ratio was only 0.96 and there was no peak around 10 Hz. I think the gel electrodes couldn't make good contact through my hair. So I switched to the backup plan from my proposal: EOG. With the same hardware and electrodes moved around the eye, a hard double blink toggles the LEDs and normal blinks are ignored.
 
-![pipeline](docs/NeuroSwitch_pipeline.png)
-
 ## Hardware
 
 - PocketBeagle

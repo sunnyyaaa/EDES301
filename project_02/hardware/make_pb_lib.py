@@ -23,9 +23,9 @@ sym = f'''(kicad_symbol_lib (version 20231120) (generator "edes301")
 '''
 open("lib/PocketBeagle.kicad_sym","w").write(sym)
 pads = []
-for hdr, y0 in (("P1",0.0),("P2",25.4)):
+for hdr, y0 in (("P1",27.94),("P2",2.54)):
     for i in range(1,37):
-        k=(i-1)//2; y = y0 + (0 if i%2 else 2.54)
+        k=(i-1)//2; y = y0 - (0 if i%2 else 2.54)
         shape = "rect" if i==1 else "circle"
         pads.append(f'(pad "{hdr}_{i}" thru_hole {shape} (at {k*2.54:.2f} {y:.2f}) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))')
 fp = f'''(footprint "PocketBeagle" (version 20240108) (generator "edes301") (layer "F.Cu")
